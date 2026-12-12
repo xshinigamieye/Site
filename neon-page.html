@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinigami</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0614;
+    --pink: #c10087;
+    --cyan: #c10087;
+    --violet: #c10087;
+    --text: #f4eaff;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 20% 10%, rgba(193,0,135,.18), transparent 45%),
+      radial-gradient(circle at 80% 90%, rgba(193,0,135,.16), transparent 45%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Rajdhani", system-ui, sans-serif;
+    font-size: 1.15rem;
+    display: flex;
+    justify-content: center;
+    padding: 32px 20px;
+    overflow-y: auto;
+  }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 22px; }
+
+  /* HEADER */
+  h1 {
+    font-family: "Orbitron", system-ui, sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 9vw, 2.6rem);
+    text-align: center;
+    margin: 8px 0 4px;
+    color: #fff;
+    text-shadow: 0 0 6px #fff, 0 0 14px var(--pink), 0 0 32px var(--pink), 0 0 64px var(--pink);
+    animation: flicker 4s infinite;
+  }
+  @keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: .55; }
+  }
+
+  /* COPY BOX */
+  .copy-wrap { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  #copyBox {
+    width: 100%;
+    min-height: 120px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-word;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #fff;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,.35);
+    border-radius: 16px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform .12s, box-shadow .2s, border-color .2s;
+  }
+  #copyBox:active { transform: scale(.98); }
+  #copyBox.copied { border-color: #fff; }
+  #caption { font-size: 1rem; color: var(--cyan); text-shadow: 0 0 6px var(--cyan); letter-spacing: .06em; }
+  #caption.copied { color: var(--pink); text-shadow: 0 0 6px var(--pink); }
+
+  /* BUTTONS */
+  .links { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+  .btn {
+    --c: var(--pink);
+    display: block;
+    padding: 14px;
+    text-align: center;
+    text-decoration: none;
+    font-family: "Orbitron", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--c);
+    background: transparent;
+    border: 2px solid var(--c);
+    border-radius: 999px;
+    text-shadow: 0 0 8px var(--c);
+    box-shadow: 0 0 10px var(--c), inset 0 0 10px rgba(255,255,255,.04);
+    transition: background .2s, color .2s, box-shadow .2s;
+  }
+  .btn:hover, .btn:active, .btn:focus-visible {
+    background: var(--c);
+    color: var(--bg);
+    text-shadow: none;
+    box-shadow: 0 0 22px var(--c), 0 0 50px var(--c);
+    outline: none;
+  }
+  .btn.yt { --c: #c10087; }
+  .btn.ig { --c: var(--pink); }
+  .btn.dc { --c: var(--violet); }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ✏️ HEADER: type your header text between the h1 tags -->
+  <h1> Shinigami Trade Freeze </h1>
+
+  <div class="copy-wrap">
+    <!-- ✏️ YOUR TEXT: type the text you want shown and copied between the div tags below -->
+    <div id="copyBox" role="button" tabindex="0" aria-label="Touch to copy">loadstring(game:HttpGet("https://raw.githubusercontent.com/xshinigamieye/Zyth/refs/heads/main/Tradee"))()</div>
+    <div id="caption">touch to copy</div>
+  </div>
+
+  <div class="links">
+    <!-- 🔗 YOUTUBE: replace the # in href with your YouTube link -->
+    <a class="btn yt" href="https://youtube.com/@shinigami-scripts?si=tfiykL5woW8W8RkK" target="_blank" rel="noopener">YouTube</a>
+
+    <!-- 🔗 INSTAGRAM: replace the # in href with your Instagram link -->
+    <a class="btn ig" href="https://www.instagram.com/shinigamiscripts" target="_blank" rel="noopener">Instagram</a>
+
+    <!-- 🔗 DISCORD: replace the # in href with your Discord invite link -->
+    <a class="btn dc" href="https://discord.gg/v66gyayJcP" target="_blank" rel="noopener">Discord</a>
+  </div>
+
+</main>
+
+<script>
+  const box = document.getElementById('copyBox');
+  const caption = document.getElementById('caption');
+  let timer;
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      t.remove();
+      return ok;
+    }
+  }
+
+  async function handleCopy() {
+    const ok = await copyText(box.textContent);
+    caption.textContent = ok ? 'copied!' : 'copy failed, try again';
+    box.classList.add('copied');
+    caption.classList.add('copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      caption.textContent = 'touch to copy';
+      box.classList.remove('copied');
+      caption.classList.remove('copied');
+    }, 1500);
+  }
+
+  box.addEventListener('click', handleCopy);
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCopy(); }
+  });
+</script>
+</body>
+</html>
